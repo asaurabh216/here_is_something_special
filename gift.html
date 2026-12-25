@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A special gift for Prachi 🎁</title>
+<meta property="og:title" content="🎁 Prachi, Santa ka parcel aaya hai">
+<meta property="og:description" content="Sirf tum khol sakti ho 🔒">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#1d4a6b,#0b1d2e 70%);overflow:hidden}
+h1{font-family:cursive;color:#f6cf6a;font-weight:400}#lock{font-size:90px}
+input,button{font-size:18px;border-radius:40px;border:0;padding:13px 20px;margin:7px;width:250px;text-align:center}
+button{background:#d9363e;color:#fff;font-weight:700;box-shadow:0 6px 0 #7d151b}
+.shake{animation:s .4s}@keyframes s{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+i{position:fixed;top:-20px;font-style:normal;animation:f linear infinite;pointer-events:none}@keyframes f{to{transform:translateY(110vh)}}
+</style></head><body>
+<main id="box"><div id="lock">🔒</div>
+<h1>Meri Prachi ke liye 🎄</h1>
+<p>Santa ne ispe taala laga diya hai.<br>Ye ek magical date se khulega ✨</p>
+<input id="p" inputmode="numeric" placeholder="DDMMYYYY" maxlength="10" aria-label="password"><br>
+<button id="b">Taala kholo 🔑</button>
+<p id="m" role="status"></p></main>
+<script>
+for(let n=0;n<40;n++){const e=document.createElement("i");e.textContent="❄";e.style.cssText="left:"+Math.random()*100+"vw;animation-duration:"+(5+Math.random()*8)+"s;animation-delay:-"+Math.random()*9+"s";document.body.appendChild(e)}
+const $=id=>document.getElementById(id),tries=["Santa: ye wala nahi 😜","Wo magical date yaad karo ✨","Format: DDMMYYYY ✨"];let t=0;
+async function open_(){const d=$("p").value.replace(/\D/g,"");
+const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(d)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+if(h==="bf8c8ca835a3745f7994f5d7758cd0c6700d2e771fb22e590055ee26eb2b6251"){$("box").innerHTML='<div id="lock">✨</div><h1>Magical date sahi nikli!</h1><p>Isi date se Santa ki sabse pyaari kahani shuru hoti hai ❤️<br>Sound on kar lo, andar kuch sirf tumhare liye hai.</p><button onclick="location.href=&quot;https://asaurabh216.github.io/here_is_something_special/&quot;">Andar aao 🎄</button>';for(let n=0;n<30;n++){const e=document.createElement("i");e.textContent=["❤️","⭐","🎁"][n%3];e.style.cssText="left:"+Math.random()*100+"vw;animation-duration:"+(3+Math.random()*4)+"s;animation-delay:"+Math.random()*2+"s;top:-40px";document.body.appendChild(e)}}
+else{$("m").textContent=tries[Math.min(t++,2)];$("box").classList.remove("shake");void $("box").offsetWidth;$("box").classList.add("shake")}}
+$("b").onclick=open_;$("p").onkeydown=e=>{if(e.key==="Enter")open_()};
+</script></body></html>
